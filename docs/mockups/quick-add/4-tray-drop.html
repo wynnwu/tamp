@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shared.css"></head><body>
+<div class="stage" style="width:520px;height:360px">
+  <!-- mock taskbar / menu bar strip with the tray icon as a drop target -->
+  <div style="position:absolute;left:0;right:0;bottom:0;height:46px;background:#0f0f12;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:16px;padding-right:18px">
+    <span style="color:var(--dim);font-size:15px">^</span>
+    <span style="color:var(--dim);font-size:14px">📶</span>
+    <span style="color:var(--dim);font-size:14px">🔋</span>
+    <!-- tamp tray icon highlighted as a drop target -->
+    <div style="position:relative;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;border:2px dashed var(--accent);background:rgba(124,92,252,.18)">
+      <span style="font-size:15px">⤢</span>
+    </div>
+    <span style="color:var(--dim);font-size:12px">2:17 PM</span>
+  </div>
+  <!-- dragged file + tooltip -->
+  <div class="ghost" style="right:70px;bottom:70px"><span>🎞️</span><span>holiday-clip.mov</span></div>
+  <div style="position:absolute;right:30px;bottom:120px;background:#26262b;border:1px solid var(--accent);border-radius:8px;padding:8px 11px;font-size:12px;box-shadow:0 12px 30px rgba(0,0,0,.5)">
+    Drop to compress with <b>★ Discord (10&nbsp;MB)</b>
+  </div>
+</div>
+<div class="caption"><h2>4 — Drop onto the tray icon</h2>
+Drag a video straight onto tamp's tray/menu-bar icon and it compresses with your default preset — the panel never has to open. The fastest possible path for "shrink this one file." <em>Feasibility note:</em> tray-icon file drop isn't supported uniformly across OSes in Tauri today, so this may be the hardest of the set to deliver — worth confirming before committing to it.</div>
+</body></html>

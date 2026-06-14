@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="shared.css"></head><body>
+<div class="stage">
+  <div class="panel">
+    <div class="tabs"><div class="tab active">Videos</div><div class="tab">Preferences</div></div>
+    <div class="content">
+      <!-- filter row gains an Add button -->
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <div class="filter" style="flex:1;margin:0">Filter recordings…</div>
+        <div class="btn ghost" style="display:flex;align-items:center;gap:6px;padding:0 12px"><span style="font-size:14px">＋</span> Add file…</div>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="thumb"></div><div class="meta"><div class="name">Screen Recording 2026-06-14.mp4</div><div class="sub">24.3 MB · 0:20 · 15h ago</div></div><div class="chev">›</div></div>
+        <div class="row"><div class="thumb"></div><div class="meta"><div class="name">Recording 2026-06-12 234149.mp4</div><div class="sub">125 MB · 2:46 · Yesterday</div></div><div class="chev">›</div></div>
+        <div class="row"><div class="thumb"></div><div class="meta"><div class="name">Demo capture final.mov</div><div class="sub">88 MB · 1:30 · Jun 12</div></div><div class="chev">›</div></div>
+      </div>
+    </div>
+    <div class="footer">＋ Add file… opens a picker · or just drop a file</div>
+  </div>
+  <!-- the native picker, conceptually -->
+  <div style="position:absolute;left:150px;top:90px;width:320px;background:#26262b;border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.6);overflow:hidden">
+    <div style="padding:9px 12px;font-size:11px;color:var(--dim);border-bottom:1px solid var(--line)">Choose a video — Open</div>
+    <div style="padding:6px">
+      <div style="padding:7px 9px;font-size:12px;border-radius:6px;background:var(--accent);color:#fff">🎞️ holiday-clip.mov</div>
+      <div style="padding:7px 9px;font-size:12px">🎞️ interview-raw.mp4</div>
+      <div style="padding:7px 9px;font-size:12px">🎞️ webinar-2026.mkv</div>
+      <div style="padding:7px 9px;font-size:12px;color:var(--dim)">📁 Documents</div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;padding:9px 12px;border-top:1px solid var(--line)"><span class="btn ghost">Cancel</span><span class="btn">Open</span></div>
+  </div>
+</div>
+<div class="caption"><h2>3 — "Add file…" button (file picker)</h2>
+A small <span class="tag">＋ Add file…</span> next to the filter opens the native picker (multi-select) for videos anywhere on disk. The chosen files land in the Added section (#2). The non-draggy path — discoverable, keyboard-reachable, and the obvious fallback when drag isn't handy (e.g. file is on another screen/space).</div>
+</body></html>
