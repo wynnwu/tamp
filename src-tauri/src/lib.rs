@@ -61,6 +61,26 @@ fn migrate_legacy_data(app: &AppHandle) {
     }
 }
 
+/// Compresses the first existing video file found among `args` with the
+/// default preset, surfacing the panel so progress is visible. Returns `true`
+/// when a file was handled. Powers the Explorer "Compress with tamp" entry
+/// (single-instance forwards the args) and `tamp <file>` from a shell.
+fn compress_file_args(app: &AppHandle, args: &[String]) -> bool {
+    // Skip argv[0] (the executable path).
+    for arg in args.iter().skip(1) {
+        let path = std::path::Path::new(arg);
+        if path.is_file() && crate::scanner::has_video_ext(path) {
+            match crate::commands::enqueue_default(app, arg.clone()) {
+                Ok(_) => log_info!("compressing \"{arg}\" (from CLI / context menu)"),
+                Err(e) => log_warn!("cannot compress \"{arg}\": {e}"),
+            }
+            show_panel_fallback(app);
+            return true;
+        }
+    }
+    false
+}
+
 /// Shows the panel when there is no tray-click rect to position against
 /// (app relaunch, Dock/Finder reopen).
 fn show_panel_fallback(app: &AppHandle) {
@@ -96,8 +116,13 @@ pub(crate) fn toggle_panel_fallback(app: &AppHandle) {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let app = tauri::Builder::default()
-        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-            show_panel_fallback(app);
+        .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
+            // A second launch (e.g. the Explorer "Compress with tamp" entry,
+            // which runs `tamp.exe "<file>"`) forwards its args here. Compress
+            // the file if one was passed; otherwise just surface the panel.
+            if !compress_file_args(app, &args) {
+                show_panel_fallback(app);
+            }
         }))
         .plugin(tauri_plugin_positioner::init())
         .plugin(tauri_plugin_store::Builder::new().build())
@@ -184,6 +209,11 @@ pub fn run() {
                     log_warn!("failed to configure panel: {e}");
                 }
             }
+
+            // First launch may itself carry a file (the context menu launching
+            // tamp for the first time, or `tamp <file>` from a shell).
+            let argv: Vec<String> = std::env::args().collect();
+            compress_file_args(app.handle(), &argv);
             Ok(())
         })
         .on_window_event(|_window, _event| {

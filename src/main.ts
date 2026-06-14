@@ -6,6 +6,7 @@ import {
   onSettingsChanged,
   type Settings,
 } from "./lib/ipc";
+import { initDragDrop } from "./lib/dragdrop";
 import { initPlatform } from "./lib/platform";
 import { initToast, showToast } from "./lib/toast";
 import { createListView } from "./views/list";
@@ -64,6 +65,8 @@ function main(): void {
   for (const b of segButtons) {
     b.addEventListener("click", () => setTab(b.dataset.tab as Tab));
   }
+
+  initDragDrop(() => settings);
 
   void onPanelShown(() => {
     void listView.refresh();
