@@ -1,0 +1,69 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Converted tree — 6 Enhanced (chosen target)</title><link rel="stylesheet" href="shared.css">
+<style>/* let the demo hover tooltip escape the row clip */
+.content, .rows, .row, .meta, .sub { overflow: visible; }</style></head>
+<body>
+<div class="stage"><div class="panel">
+  <div class="tabs"><div class="tab">Videos</div><div class="tab active">Converted</div><div class="tab">Preferences</div></div>
+  <div class="content"><div class="rows">
+
+    <!-- multi-part conversion: expanded tree with thumbnail + play on parts -->
+    <div class="group done">
+      <div class="parent">
+        <div class="thumb"></div>
+        <span class="chev">▾</span>
+        <div class="meta">
+          <div class="name">Recording 2026-06-12 234149.mp4</div>
+          <div class="sub">480 MB → <span class="okline">71.1 MB</span> · <span class="badge-parts">3 parts</span> · Slack (25MB) · 5m ago</div>
+        </div>
+        <span class="iconbtn" title="Copy all parts">⧉</span>
+        <span class="iconbtn" title="Open folder">📂</span>
+      </div>
+      <div class="children">
+        <div class="child"><span class="tline"></span><span class="partno">1</span><span class="cname">…234149 1.mp4</span><span class="csize">24.1 MB</span><span class="playbtn" title="Play">▶</span><span class="iconbtn">⧉</span><span class="iconbtn">📂</span></div>
+        <div class="child"><span class="tline"></span><span class="partno">2</span><span class="cname">…234149 2.mp4</span><span class="csize">23.8 MB</span><span class="playbtn" title="Play">▶</span><span class="iconbtn">⧉</span><span class="iconbtn">📂</span></div>
+        <div class="child"><span class="tline"></span><span class="partno">3</span><span class="cname">…234149 3.mp4</span><span class="csize">23.2 MB</span><span class="playbtn" title="Play">▶</span><span class="iconbtn">⧉</span><span class="iconbtn">📂</span></div>
+      </div>
+    </div>
+
+    <!-- single conversion with the hover-time tooltip shown open -->
+    <div class="row done">
+      <div class="thumb"></div>
+      <div class="meta">
+        <div class="name">Recording 2026-06-12 234143.mp4</div>
+        <div class="sub">125 MB → <span class="okline">9.6 MB</span> · Discord (10MB) ·
+          <span class="tipwrap"><span class="udash">2h ago</span>
+            <span class="tip">
+              <span class="trow"><span class="tl rec">RECORDED</span><span class="tv">Jun 12, 2026 · 23:41</span></span>
+              <span class="trow"><span class="tl conv">CONVERTED</span><span class="tv">Jun 15, 2026 · 16:50 · 2h ago</span></span>
+            </span>
+          </span>
+        </div>
+      </div>
+      <span class="playbtn" title="Play / open output">▶</span>
+      <span class="iconbtn" title="Copy">⧉</span>
+      <span class="iconbtn" title="Reveal">📂</span>
+    </div>
+
+    <div class="row done">
+      <div class="thumb"></div>
+      <div class="meta">
+        <div class="name">Screen Recording test.mp4</div>
+        <div class="sub"><span class="path">Downloads · </span>88 MB → <span class="okline">9.9 MB</span> · Discord (10MB) · yesterday</div>
+      </div>
+      <span class="playbtn" title="Play / open output">▶</span>
+      <span class="iconbtn" title="Copy">⧉</span>
+      <span class="iconbtn" title="Reveal">📂</span>
+    </div>
+
+  </div></div>
+  <div class="footer">↑↓ select · ⏎ expand · space play · esc back</div>
+</div></div>
+<div class="caption"><h2>6 · Enhanced tree <span class="tag">(implementation target)</span></h2>
+Mockup&nbsp;1's expandable tree, plus the three additions:
+<ul>
+<li><b>Thumbnail</b> on every conversion — timestamp-named recordings become identifiable at a glance.</li>
+<li><b>▶ Play</b> button — opens the output in the default player to confirm it converted correctly (each part has its own; single rows too).</li>
+<li><b>Hover the time</b> → a two-row tooltip: <span style="color:#fbbf24">RECORDED</span> (the source) vs <span style="color:#2dd4a7">CONVERTED</span> (the output), each with a full date/time.</li>
+</ul>
+<div class="hint">Parent acts on the whole set (copy all / open folder); leaves and singles get play + copy + reveal.</div></div>
+</body></html>

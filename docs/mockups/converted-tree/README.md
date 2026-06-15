@@ -50,3 +50,14 @@ list stays one-row-per-conversion by default, and a chevron drills into the
 parts when you need them. **4 (Folder row)** is the lightest if per-part detail
 is rarely needed (the folder + reveal is usually enough). The two compose well —
 a folder-style collapsed parent (4) that expands into the tree (1).
+
+## 6 — Enhanced tree (implementation target)
+
+The chosen design (#1) with the additions discussed: a **thumbnail** per
+conversion (timestamp names are otherwise hard to tell apart), a **▶ play**
+button that opens the output in the default player (per part and per single
+row), and a **hover-time tooltip** on the relative time showing two labelled
+rows — **RECORDED** (the source) and **CONVERTED** (the output) — each with a
+full date/time.
+
+![](screenshots/tree-6-enhanced.png)

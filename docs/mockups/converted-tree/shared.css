@@ -67,3 +67,15 @@ body {
 .caption ul { margin: 6px 0 0 18px; }
 .caption li { margin: 2px 0; }
 .hint { font-size: 10px; color: var(--dim); margin-top: 4px; }
+
+/* ---- enhanced: thumbnail + play + hover-time tooltip ---- */
+.playbtn { color: var(--accent); font-size: 13px; padding: 4px 6px; border: 1px solid rgba(124,92,252,.4); border-radius: 7px; background: var(--deep); }
+.tipwrap { position: relative; display: inline-block; cursor: default; }
+.tipwrap .udash { border-bottom: 1px dotted var(--dim); }
+.tip { position: absolute; bottom: 135%; left: 50%; transform: translateX(-50%); background: #0e0e10; border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; box-shadow: 0 10px 26px rgba(0,0,0,.65); z-index: 30; }
+.tip::after { content:""; position:absolute; top:100%; left:50%; transform:translateX(-50%); border:6px solid transparent; border-top-color:#0e0e10; }
+.tip .trow { display: flex; gap: 12px; font-size: 10.5px; padding: 2px 0; white-space: nowrap; }
+.tip .tl { width: 70px; font-weight: 700; letter-spacing:.3px; }
+.tip .tl.rec { color: var(--amber); }
+.tip .tl.conv { color: var(--ok); }
+.tip .tv { color: var(--text); font-weight: 600; }
